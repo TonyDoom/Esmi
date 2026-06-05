@@ -1,0 +1,477 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ESMI Centro Odontológico | Tu Sonrisa Saludable</title>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Poppins:wght@500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- Configuración Tailwind personalizada -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        esmi: {
+                            main: '#2DAA9E',
+                            dark: '#23877D',
+                            light: '#E6F7F5',
+                            gray: '#F5F7FA',
+                            text: '#2D3748'
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        heading: ['Poppins', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Estilos extra para el carrusel */
+        .testimonial-slide {
+            display: none;
+            animation: fadeEffect 0.8s;
+        }
+        .testimonial-slide.active {
+            display: block;
+        }
+        @keyframes fadeEffect {
+            from {opacity: 0.4} 
+            to {opacity: 1}
+        }
+    </style>
+</head>
+<body class="font-sans text-esmi-text antialiased">
+
+    <!-- 1. HEADER STICKY -->
+    <header id="header" class="fixed w-full top-0 z-50 transition-all duration-300 bg-white/95 backdrop-blur-md shadow-sm">
+        <div class="container mx-auto px-6 py-4 flex justify-between items-center">
+            <!-- Logo -->
+            <a href="#" class="text-2xl font-heading font-bold text-esmi-main flex items-center gap-2">
+                <i class="fa-solid fa-tooth"></i> ESMI
+            </a>
+            
+            <!-- Nav Desktop -->
+            <nav class="hidden md:flex items-center gap-8 font-medium text-gray-600">
+                <a href="#inicio" class="hover:text-esmi-main transition">Inicio</a>
+                <a href="#servicios" class="hover:text-esmi-main transition">Servicios</a>
+                <a href="#equipo" class="hover:text-esmi-main transition">Equipo</a>
+                <a href="#contacto" class="hover:text-esmi-main transition">Contacto</a>
+            </nav>
+
+            <!-- Botón WhatsApp -->
+            <a href="https://wa.me/527223091897?text=Hola,%20quiero%20agendar%20una%20cita" target="_blank" 
+               class="hidden md:inline-flex items-center gap-2 bg-esmi-main hover:bg-esmi-dark text-white px-5 py-2.5 rounded-full font-semibold transition-all shadow-lg shadow-esmi-main/30 transform hover:scale-105">
+                <i class="fa-brands fa-whatsapp text-lg"></i> Agendar Cita
+            </a>
+
+            <!-- Menu Mobile Toggle -->
+            <button id="mobile-menu-btn" class="md:hidden text-2xl text-esmi-main">
+                <i class="fa-solid fa-bars"></i>
+            </button>
+        </div>
+        
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="hidden md:hidden bg-white border-t p-4 flex flex-col gap-4">
+            <a href="#inicio" class="block text-gray-700 font-medium">Inicio</a>
+            <a href="#servicios" class="block text-gray-700 font-medium">Servicios</a>
+            <a href="#equipo" class="block text-gray-700 font-medium">Equipo</a>
+            <a href="#contacto" class="block text-gray-700 font-medium">Contacto</a>
+        </div>
+    </header>
+
+    <!-- 2. HERO SECTION -->
+    <section id="inicio" class="pt-32 pb-20 md:pt-48 md:pb-32 bg-esmi-gray relative overflow-hidden">
+        <div class="container mx-auto px-6 grid md:grid-cols-2 gap-12 items-center">
+            <div class="relative z-10">
+                <span class="inline-block px-3 py-1 bg-esmi-main/10 text-esmi-main rounded-full text-sm font-semibold mb-6">
+                    ✨ Tecnología y Bienestar
+                </span>
+                <h1 class="text-4xl md:text-6xl font-heading font-bold leading-tight mb-6 text-esmi-text">
+                    Tu sonrisa saludable <br>
+                    <span class="text-esmi-main">comienza aquí.</span>
+                </h1>
+                <p class="text-lg text-gray-600 mb-8 max-w-lg">
+                    Atención odontológica de calidad con tecnología moderna y precios accesibles. Cuidamos tu sonrisa como si fuera nuestra.
+                </p>
+                <div class="flex flex-col sm:flex-row gap-4">
+                    <a href="https://wa.me/527223091897?text=Hola,%20quiero%20agendar%20una%20cita" target="_blank" 
+                       class="inline-flex justify-center items-center gap-2 bg-esmi-main hover:bg-esmi-dark text-white px-8 py-4 rounded-xl font-bold shadow-xl shadow-esmi-main/20 transition-all transform hover:-translate-y-1">
+                        <i class="fa-brands fa-whatsapp"></i> Agendar Cita
+                    </a>
+                    <a href="#servicios" class="inline-flex justify-center items-center px-8 py-4 rounded-xl font-bold border-2 border-esmi-main text-esmi-main hover:bg-esmi-main hover:text-white transition-all">
+                        Conocer más
+                    </a>
+                </div>
+            </div>
+            <!-- Imagen Hero (Placeholder) -->
+            <div class="relative">
+                <div class="absolute inset-0 bg-esmi-main/20 rounded-3xl transform rotate-3 scale-105"></div>
+                <img src="https://images.unsplash.com/photo-1606811841689-23dfddce3e95?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" 
+                     alt="Sonrisa feliz" class="relative rounded-3xl shadow-2xl w-full object-cover h-[400px]">
+            </div>
+        </div>
+    </section>
+
+    <!-- 3. SOBRE NOSOTROS -->
+    <section class="py-20 bg-white">
+        <div class="container mx-auto px-6 text-center">
+            <h2 class="text-3xl md:text-4xl font-heading font-bold mb-4">Más de 10 años cuidando sonrisas</h2>
+            <p class="text-gray-600 max-w-2xl mx-auto mb-12">
+                En ESMI Centro Odontológico combinamos experiencia clínica con la última tecnología para ofrecerte tratamientos seguros, rápidos y sin dolor.
+            </p>
+            <div class="grid md:grid-cols-3 gap-8 max-w-4xl mx-auto">
+                <div class="p-6 bg-esmi-gray rounded-2xl border border-gray-100">
+                    <i class="fa-solid fa-calendar-check text-4xl text-esmi-main mb-4"></i>
+                    <h3 class="font-bold text-xl mb-2">+10 Años Exp.</h3>
+                    <p class="text-sm text-gray-500">Miles de pacientes satisfechos</p>
+                </div>
+                <div class="p-6 bg-esmi-gray rounded-2xl border border-gray-100">
+                    <i class="fa-solid fa-user-doctor text-4xl text-esmi-main mb-4"></i>
+                    <h3 class="font-bold text-xl mb-2">Especialistas</h3>
+                    <p class="text-sm text-gray-500">Equipo multidisciplinario</p>
+                </div>
+                <div class="p-6 bg-esmi-gray rounded-2xl border border-gray-100">
+                    <i class="fa-solid fa-face-smile text-4xl text-esmi-main mb-4"></i>
+                    <h3 class="font-bold text-xl mb-2">Sin Dolor</h3>
+                    <p class="text-sm text-gray-500">Tratamientos mínimamente invasivos</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 4. SERVICIOS -->
+    <section id="servicios" class="py-20 bg-esmi-gray">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl md:text-4xl font-heading font-bold">Nuestros Servicios</h2>
+                <p class="text-gray-600 mt-4">Soluciones integrales para tu salud bucal</p>
+            </div>
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Card 1 -->
+                <div class="bg-white p-8 rounded-2xl shadow-sm hover:shadow-xl transition-all duration-300 group">
+                    <div class="w-14 h-14 bg-esmi-light rounded-xl flex items-center justify-center mb-6 group-hover:bg-esmi-main transition-colors">
+                        <i class="fa-solid fa-teeth text-2xl text-esmi-main group-hover:text-white"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3">Limpieza Dental</h3>
+                    <p class="text-gray-500 mb-6 text-sm">Prevención profunda para mantener tus dientes libres de sarro y caries.</p>
+                    <button class="text-esmi-main font-semibold text-sm hover:underline" onclick="abrirWhatsApp('Limpieza Dental')">Cotizar →</button>
+                </div>
+                <!-- Card 2 -->
+                <div class="bg-white p-8 rounded-2xl shadow-sm hover:shadow-xl transition-all duration-300 group">
+                    <div class="w-14 h-14 bg-esmi-light rounded-xl flex items-center justify-center mb-6 group-hover:bg-esmi-main transition-colors">
+                        <i class="fa-solid fa-wand-magic-sparkles text-2xl text-esmi-main group-hover:text-white"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3">Blanqueamiento</h3>
+                    <p class="text-gray-500 mb-6 text-sm">Recupera el blanco natural de tus dientes con tecnología LED avanzada.</p>
+                    <button class="text-esmi-main font-semibold text-sm hover:underline" onclick="abrirWhatsApp('Blanqueamiento')">Cotizar →</button>
+                </div>
+                <!-- Card 3 -->
+                <div class="bg-white p-8 rounded-2xl shadow-sm hover:shadow-xl transition-all duration-300 group">
+                    <div class="w-14 h-14 bg-esmi-light rounded-xl flex items-center justify-center mb-6 group-hover:bg-esmi-main transition-colors">
+                        <i class="fa-solid fa-teeth-open text-2xl text-esmi-main group-hover:text-white"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3">Ortodoncia</h3>
+                    <p class="text-gray-500 mb-6 text-sm">Brackets metálicos, cerámicos e invisalign para una sonrisa perfecta.</p>
+                    <button class="text-esmi-main font-semibold text-sm hover:underline" onclick="abrirWhatsApp('Ortodoncia')">Cotizar →</button>
+                </div>
+                <!-- Card 4 -->
+                <div class="bg-white p-8 rounded-2xl shadow-sm hover:shadow-xl transition-all duration-300 group">
+                    <div class="w-14 h-14 bg-esmi-light rounded-xl flex items-center justify-center mb-6 group-hover:bg-esmi-main transition-colors">
+                        <i class="fa-solid fa-screwdriver-wrench text-2xl text-esmi-main group-hover:text-white"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3">Implantes</h3>
+                    <p class="text-gray-500 mb-6 text-sm">Reemplaza dientes perdidos con tornillos de titanio de alta calidad.</p>
+                    <button class="text-esmi-main font-semibold text-sm hover:underline" onclick="abrirWhatsApp('Implantes')">Cotizar →</button>
+                </div>
+                <!-- Card 5 -->
+                <div class="bg-white p-8 rounded-2xl shadow-sm hover:shadow-xl transition-all duration-300 group">
+                    <div class="w-14 h-14 bg-esmi-light rounded-xl flex items-center justify-center mb-6 group-hover:bg-esmi-main transition-colors">
+                        <i class="fa-solid fa-gem text-2xl text-esmi-main group-hover:text-white"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3">Carillas</h3>
+                    <p class="text-gray-500 mb-6 text-sm">Láminas ultrafinas para corregir forma, color y tamaño de tus dientes.</p>
+                    <button class="text-esmi-main font-semibold text-sm hover:underline" onclick="abrirWhatsApp('Carillas')">Cotizar →</button>
+                </div>
+                <!-- Card 6 -->
+                <div class="bg-white p-8 rounded-2xl shadow-sm hover:shadow-xl transition-all duration-300 group">
+                    <div class="w-14 h-14 bg-esmi-light rounded-xl flex items-center justify-center mb-6 group-hover:bg-esmi-main transition-colors">
+                        <i class="fa-solid fa-tooth text-2xl text-esmi-main group-hover:text-white"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3">Endodoncia</h3>
+                    <p class="text-gray-500 mb-6 text-sm">Salvamos dientes dañados eliminando la infección de la raíz.</p>
+                    <button class="text-esmi-main font-semibold text-sm hover:underline" onclick="abrirWhatsApp('Endodoncia')">Cotizar →</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 5. GALERÍA -->
+    <section class="py-20 bg-white">
+        <div class="container mx-auto px-6">
+            <h2 class="text-3xl md:text-4xl font-heading font-bold text-center mb-12">Resultados Reales</h2>
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+                <img src="https://images.unsplash.com/photo-1588776814546-1ffcf47267a5?auto=format&fit=crop&w=400&q=80" class="rounded-xl hover:scale-105 transition-transform cursor-pointer h-48 w-full object-cover">
+                <img src="https://images.unsplash.com/photo-1606811971113-24733e8573b2?auto=format&fit=crop&w=400&q=80" class="rounded-xl hover:scale-105 transition-transform cursor-pointer h-48 w-full object-cover">
+                <img src="https://images.unsplash.com/photo-1598256989800-fe5f95da9787?auto=format&fit=crop&w=400&q=80" class="rounded-xl hover:scale-105 transition-transform cursor-pointer h-48 w-full object-cover">
+                <img src="https://images.unsplash.com/photo-1579684385127-1ef15d508118?auto=format&fit=crop&w=400&q=80" class="rounded-xl hover:scale-105 transition-transform cursor-pointer h-48 w-full object-cover">
+            </div>
+        </div>
+    </section>
+
+    <!-- 6. TESTIMONIOS (CARRUSEL) -->
+    <section class="py-20 bg-esmi-main/10">
+        <div class="container mx-auto px-6 max-w-4xl text-center">
+            <h2 class="text-3xl md:text-4xl font-heading font-bold mb-12">Lo que dicen nuestros pacientes</h2>
+            
+            <div class="relative bg-white p-8 md:p-12 rounded-3xl shadow-lg">
+                <!-- Testimonio 1 -->
+                <div class="testimonial-slide active">
+                    <div class="flex justify-center text-yellow-400 text-xl mb-4">
+                        <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                    </div>
+                    <p class="text-xl md:text-2xl text-gray-700 font-medium italic mb-6">"Excelente atención, los doctores son muy pacientes y explican todo claramente. ¡Mi blanqueamiento quedó perfecto!"</p>
+                    <h4 class="font-bold text-esmi-text">María González</h4>
+                </div>
+                <!-- Testimonio 2 -->
+                <div class="testimonial-slide">
+                    <div class="flex justify-center text-yellow-400 text-xl mb-4">
+                        <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                    </div>
+                    <p class="text-xl md:text-2xl text-gray-700 font-medium italic mb-6">"Tenía pánico al dentista, pero en ESMI me sentí muy cómodo. El tratamiento de conducto fue indoloro."</p>
+                    <h4 class="font-bold text-esmi-text">Carlos Ramírez</h4>
+                </div>
+                <!-- Testimonio 3 -->
+                <div class="testimonial-slide">
+                    <div class="flex justify-center text-yellow-400 text-xl mb-4">
+                        <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                    </div>
+                    <p class="text-xl md:text-2xl text-gray-700 font-medium italic mb-6">"Mis hijos ahora quieren venir al dentista. El ambiente es muy amigable y profesional."</p>
+                    <h4 class="font-bold text-esmi-text">Laura Mendoza</h4>
+                </div>
+                
+                <!-- Botones Carrusel -->
+                <button onclick="changeSlide(-1)" class="absolute left-4 top-1/2 -translate-y-1/2 bg-white shadow-md p-2 rounded-full hover:bg-esmi-main hover:text-white transition">
+                    <i class="fa-solid fa-chevron-left"></i>
+                </button>
+                <button onclick="changeSlide(1)" class="absolute right-4 top-1/2 -translate-y-1/2 bg-white shadow-md p-2 rounded-full hover:bg-esmi-main hover:text-white transition">
+                    <i class="fa-solid fa-chevron-right"></i>
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- 7. EQUIPO -->
+    <section id="equipo" class="py-20 bg-white">
+        <div class="container mx-auto px-6">
+            <h2 class="text-3xl md:text-4xl font-heading font-bold text-center mb-12">Nuestro Equipo Médico</h2>
+            <div class="grid md:grid-cols-2 gap-8 max-w-4xl mx-auto">
+                <!-- Doctor 1 -->
+                <div class="bg-esmi-gray rounded-2xl overflow-hidden shadow-sm hover:shadow-md transition">
+                    <img src="https://images.unsplash.com/photo-1612349317150-e413f6a5b16d?auto=format&fit=crop&w=400&q=80" class="w-full h-64 object-cover">
+                    <div class="p-6 text-center">
+                        <h3 class="text-xl font-bold">Dr. Carlos Méndez</h3>
+                        <span class="text-esmi-main text-sm font-semibold">Odontología General</span>
+                        <p class="text-gray-500 mt-3 text-sm">Especialista en rehabilitación oral con más de 12 años de experiencia en estética dental.</p>
+                    </div>
+                </div>
+                <!-- Doctor 2 -->
+                <div class="bg-esmi-gray rounded-2xl overflow-hidden shadow-sm hover:shadow-md transition">
+                    <img src="https://images.unsplash.com/photo-1559839734-2b71ea197ec2?auto=format&fit=crop&w=400&q=80" class="w-full h-64 object-cover">
+                    <div class="p-6 text-center">
+                        <h3 class="text-xl font-bold">Dra. Laura Vega</h3>
+                        <span class="text-esmi-main text-sm font-semibold">Ortodoncia</span>
+                        <p class="text-gray-500 mt-3 text-sm">Certificada en ortodoncia invisible y brackets estéticos. Experta en alineación dental.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 8. CONTACTO Y MAPA -->
+    <section id="contacto" class="py-20 bg-esmi-gray">
+        <div class="container mx-auto px-6">
+            <div class="grid md:grid-cols-2 gap-12">
+                <!-- Formulario -->
+                <div>
+                    <h2 class="text-3xl font-heading font-bold mb-2">Contáctanos</h2>
+                    <p class="text-gray-600 mb-8">Déjanos tus datos y te contactaremos en breve.</p>
+                    <form id="contactForm" class="bg-white p-8 rounded-2xl shadow-sm space-y-4">
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-1">Nombre</label>
+                            <input type="text" required class="w-full px-4 py-3 rounded-lg border border-gray-300 focus:ring-2 focus:ring-esmi-main focus:border-transparent outline-none transition">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-1">Email</label>
+                            <input type="email" required class="w-full px-4 py-3 rounded-lg border border-gray-300 focus:ring-2 focus:ring-esmi-main focus:border-transparent outline-none transition">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-1">Servicio de interés</label>
+                            <select class="w-full px-4 py-3 rounded-lg border border-gray-300 focus:ring-2 focus:ring-esmi-main focus:border-transparent outline-none transition">
+                                <option>Limpieza Dental</option>
+                                <option>Blanqueamiento</option>
+                                <option>Ortodoncia</option>
+                                <option>Implantes</option>
+                                <option>Otro</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-1">Mensaje</label>
+                            <textarea rows="3" class="w-full px-4 py-3 rounded-lg border border-gray-300 focus:ring-2 focus:ring-esmi-main focus:border-transparent outline-none transition"></textarea>
+                        </div>
+                        <button type="submit" class="w-full bg-esmi-main hover:bg-esmi-dark text-white font-bold py-3 rounded-xl transition shadow-lg shadow-esmi-main/20">
+                            Enviar Mensaje
+                        </button>
+                    </form>
+                </div>
+                <!-- Mapa -->
+                <div class="h-full min-h-[400px] bg-gray-200 rounded-2xl overflow-hidden shadow-sm">
+                    <!-- Google Maps Embed Placeholder -->
+                    <iframe 
+                        src="https://www.google.com/maps/embed?pb=!1m21!1m12!1m3!1d235.36076555088522!2d-99.69724254104759!3d19.29226801354786!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!4m6!3e6!4m0!4m3!3m2!1d19.29232339209122!2d-99.69723650607729!5e0!3m2!1ses!2smx!4v1780629577283!5m2!1ses!2smx" 
+                        width="100%" height="100%" style="border:0;" allowfullscreen="" loading="lazy">
+                    </iframe>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 9. FOOTER -->
+    <footer class="bg-esmi-text text-white py-12">
+        <div class="container mx-auto px-6 grid md:grid-cols-4 gap-8">
+            <div>
+                <h3 class="text-2xl font-heading font-bold mb-4"><i class="fa-solid fa-tooth"></i> ESMI</h3>
+                <p class="text-gray-400 text-sm">Tu clínica dental de confianza. Tecnología, cuidado y sonrisa.</p>
+            </div>
+            <div>
+                <h4 class="font-bold mb-4">Enlaces Rápidos</h4>
+                <ul class="space-y-2 text-gray-400 text-sm">
+                    <li><a href="#inicio" class="hover:text-esmi-main">Inicio</a></li>
+                    <li><a href="#servicios" class="hover:text-esmi-main">Servicios</a></li>
+                    <li><a href="#equipo" class="hover:text-esmi-main">Equipo</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4 class="font-bold mb-4">Horario</h4>
+                <ul class="space-y-2 text-gray-400 text-sm">
+                    <li>Lun - Vie: 9:00 am - 7:00 pm</li>
+                    <li>Sáb: 9:00 am - 1:00 pm</li>
+                    <li>Dom: Cerrado</li>
+                </ul>
+            </div>
+            <div>
+                <h4 class="font-bold mb-4">Síguenos</h4>
+                <div class="flex gap-4">
+                    <a href="https://www.facebook.com/p/ESMI-Centro-odontológico-100063703413678/" target="_blank" class="w-10 h-10 bg-white/10 rounded-full flex items-center justify-center hover:bg-esmi-main transition">
+                        <i class="fa-brands fa-facebook-f"></i>
+                    </a>
+                    <a href="#" class="w-10 h-10 bg-white/10 rounded-full flex items-center justify-center hover:bg-esmi-main transition">
+                        <i class="fa-brands fa-instagram"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+        <div class="container mx-auto px-6 mt-12 pt-8 border-t border-gray-700 text-center text-gray-500 text-sm">
+            © 2026 ESMI Centro Odontológico. Todos los derechos reservados.
+        </div>
+    </footer>
+
+    <!-- Botón Flotante WhatsApp -->
+    <a href="https://wa.me/527223091897" target="_blank" class="fixed bottom-6 right-6 bg-green-500 text-white p-4 rounded-full shadow-2xl hover:scale-110 transition z-50 flex items-center justify-center">
+        <i class="fa-brands fa-whatsapp text-3xl"></i>
+    </a>
+
+    <!-- JAVASCRIPT -->
+    <script>
+        // 1. Smooth Scroll
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+                // Cerrar menú mobile si está abierto
+                document.getElementById('mobile-menu').classList.add('hidden');
+            });
+        });
+
+        // 2. WhatsApp Logic
+        function abrirWhatsApp(servicio) {
+            const url = `https://wa.me/527223091897?text=Hola,%20me%20interesa%20el%20servicio%20de%20${encodeURIComponent(servicio)}`;
+            window.open(url, '_blank');
+        }
+
+        // 3. Form Alert
+        // 3. Form WhatsApp
+document.getElementById('contactForm').addEventListener('submit', function(e) {
+    e.preventDefault();
+    
+    // Capturar datos del formulario
+    const nombre = this.querySelector('input[type="text"]').value;
+    const email = this.querySelector('input[type="email"]').value;
+    const servicio = this.querySelector('select').value;
+    const mensaje = this.querySelector('textarea').value;
+    
+    // Crear mensaje para WhatsApp
+    const texto = `Hola ESMI, soy ${nombre}. Me interesa el servicio de ${servicio}. Mi email es: ${email}. Mensaje: ${mensaje}`;
+    
+    // Abrir WhatsApp
+    const url = `https://wa.me/527223091897?text=${encodeURIComponent(texto)}`;
+    window.open(url, '_blank');
+    
+    // Resetear formulario
+    this.reset();
+    
+    // Opcional: Alerta de confirmación
+    alert('✅ Redirigiendo a WhatsApp...');
+});
+
+        // 4. Testimonial Carousel
+        let slideIndex = 0;
+        const slides = document.querySelectorAll('.testimonial-slide');
+
+        function showSlide(n) {
+            slides.forEach(slide => slide.classList.remove('active'));
+            slideIndex = n;
+            if (slideIndex >= slides.length) slideIndex = 0;
+            if (slideIndex < 0) slideIndex = slides.length - 1;
+            slides[slideIndex].classList.add('active');
+        }
+
+        function changeSlide(n) {
+            showSlide(slideIndex + n);
+        }
+        
+        // Auto slide every 5 seconds
+        setInterval(() => changeSlide(1), 5000);
+
+        // 5. Mobile Menu Toggle
+        document.getElementById('mobile-menu-btn').addEventListener('click', () => {
+            document.getElementById('mobile-menu').classList.toggle('hidden');
+        });
+
+        // 6. Header Shadow on Scroll
+        window.addEventListener('scroll', () => {
+            const header = document.getElementById('header');
+            if (window.scrollY > 50) {
+                header.classList.add('shadow-md');
+            } else {
+                header.classList.remove('shadow-md');
+            }
+        });
+    </script>
+</body>
+</html>
